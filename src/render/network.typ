@@ -138,9 +138,7 @@
 
 #let node-label(node) = {
   let data = node.at("data", default: (:))
-  let math-source = if type(data) == dictionary {
-    data.at("label-typst", default: none)
-  } else { none }
+  let math-source = data.at("label-typst", default: none)
   if math-source != none { return eval("$" + math-source + "$", mode: "markup") }
   let value = node-label-value(node)
   if value == none {
@@ -177,10 +175,7 @@
 }
 
 #let tree-edge-label(edge) = {
-  let data = edge.at("data", default: (:))
-  let math-source = if type(data) == dictionary {
-    data.at("label-typst", default: none)
-  } else { none }
+  let math-source = edge.at("data", default: (:)).at("label-typst", default: none)
   let value = if math-source != none {
     eval("$" + math-source + "$", mode: "markup")
   } else { record-label-value(edge) }
